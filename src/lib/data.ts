@@ -54,7 +54,7 @@ export const projects: Project[] = [
       "E-commerce moderno de sneakers com Next.js 15, TypeScript e Zustand.",
     longDescription:
       "Uma aplicação web moderna e responsiva de e-commerce focada em sneakers exclusivos, desenvolvida com Next.js 15 (App Router) e TypeScript. Conta com carrinho de compras global gerenciado pelo Zustand, animações fluidas com Framer Motion, notificações Toast, rotas dinâmicas e design totalmente responsivo.",
-    image: "/assets/Sneakers_Homepage.jpg",
+    image: "/assets/Sneakers_Homepage.webp",
     gif: "/assets/sneakers_website_scroll.gif",
     demoUrl: "https://sneakers-gamma-teal.vercel.app",
     githubUrl: "https://github.com/EmersonSinezio/Sneakers",
