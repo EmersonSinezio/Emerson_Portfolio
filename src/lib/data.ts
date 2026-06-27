@@ -37,7 +37,7 @@ export const projects: Project[] = [
     description: "Interface moderna para um aplicativo de delivery de comida.",
     longDescription:
       "Aplicação web para delivery de comida com interface intuitiva e moderna. Inclui listagem de restaurantes, cardápios e carrinho de compras.",
-    image: "/assets/Foody_homepage.png",
+    image: "/assets/Foody_homepage.webp",
     gif: "/assets/foody_website_scroll.gif",
     demoUrl: "https://foody-pearl-alpha.vercel.app/",
     githubUrl: "https://github.com/EmersonSinezio/Foody",
