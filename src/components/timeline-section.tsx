@@ -1,4 +1,4 @@
-import { motion, useInView, useScroll, useTransform } from "framer-motion";
+import { motion, useInView, useScroll } from "framer-motion";
 import { useRef } from "react";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -39,7 +39,7 @@ function TimelineItem({ entry, index }: { entry: TimelineEntry; index: number })
             initial={{ scale: 0, opacity: 0 }}
             animate={isInView ? { scale: 1, opacity: 1 } : { scale: 0, opacity: 0 }}
             transition={{ type: "spring", stiffness: 300, damping: 20, delay: 0.1 }}
-            className="w-4 h-4 rounded-full bg-primary ring-[6px] ring-background border-2 border-primary/20 shadow-[0_0_15px_rgba(var(--primary),0.3)]"
+            className="w-4 h-4 rounded-full bg-primary ring-[6px] ring-background border-2 border-primary/20 animate-pulse-glow"
           />
         </div>
 

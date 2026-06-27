@@ -37,7 +37,7 @@ export function Typewriter() {
         <div className="text-xl md:text-3xl font-bold font-mono mb-8 text-foreground">
             <span className="text-primary">&lt;</span>
             <span>{text}</span>
-            <span className="animate-blink border-r-4 border-primary ml-1"></span>
+            <span className="animate-[blink_1s_step-end_infinite] border-r-4 border-primary ml-1"></span>
             <span className="text-primary">/&gt;</span>
         </div>
     );

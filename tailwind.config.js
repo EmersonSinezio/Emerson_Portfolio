@@ -47,6 +47,24 @@ export default {
         sm: "calc(var(--radius) - 4px)",
       },
       keyframes: {
+        gradient: {
+          "0%, 100%": { "background-position": "0% 50%" },
+          "50%": { "background-position": "100% 50%" },
+        },
+        shimmer: {
+          "0%": { "background-position": "200% 0" },
+          "100%": { "background-position": "-200% 0" },
+        },
+        "pulse-glow": {
+          "0%, 100%": { 
+            "box-shadow": "0 0 10px hsl(var(--primary) / 0.3), 0 0 20px hsl(var(--primary) / 0.2)",
+            transform: "scale(1)"
+          },
+          "50%": { 
+            "box-shadow": "0 0 15px hsl(var(--primary) / 0.5), 0 0 30px hsl(var(--primary) / 0.3)",
+            transform: "scale(1.05)"
+          },
+        },
         pulse: {
           "0%, 100%": { transform: "scale(1)", opacity: "0.8" },
           "50%": { transform: "scale(1.03)", opacity: "1" },
@@ -86,6 +104,9 @@ export default {
         },
       },
       animation: {
+        gradient: "gradient 15s ease infinite",
+        shimmer: "shimmer 3s linear infinite",
+        "pulse-glow": "pulse-glow 2s ease-in-out infinite",
         pulse: "pulse 6s ease-in-out infinite",
         wave: "wave 8s ease-in-out infinite",
         "fade-in": "fade-in 2s ease-in-out infinite alternate",
@@ -98,5 +119,5 @@ export default {
       },
     },
   },
-  plugins: [require("daisyui")],
+  plugins: [],
 }

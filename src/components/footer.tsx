@@ -5,7 +5,7 @@ export function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="bg-background border-t border-border py-12">
+    <footer className="bg-gradient-to-b from-transparent to-muted/20 border-t border-border py-12">
       <div className="max-w-7xl mx-auto px-4 md:px-8">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
           <div>
@@ -64,6 +64,7 @@ export function Footer() {
                 variant="outline"
                 asChild
                 data-testid="link-footer-github"
+                className="hover:shadow-[0_0_20px_hsl(var(--primary)/0.4)] transition-shadow duration-300"
               >
                 <a
                   href="https://github.com/EmersonSinezio"
@@ -79,6 +80,7 @@ export function Footer() {
                 variant="outline"
                 asChild
                 data-testid="link-footer-linkedin"
+                className="hover:shadow-[0_0_20px_hsl(var(--primary)/0.4)] transition-shadow duration-300"
               >
                 <a
                   href="https://www.linkedin.com/in/emerson-sineziio"
@@ -94,6 +96,7 @@ export function Footer() {
                 variant="outline"
                 asChild
                 data-testid="link-footer-email"
+                className="hover:shadow-[0_0_20px_hsl(var(--primary)/0.4)] transition-shadow duration-300"
               >
                 <a
                   href="mailto:emerson.sineziio@gmail.com"

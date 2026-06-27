@@ -117,7 +117,7 @@ export function ContactSection() {
             transition={{ duration: 0.6 }}
             className="md:col-span-3"
           >
-            <Card className="p-6 md:p-8">
+            <Card className="p-6 md:p-8 bg-card/40 backdrop-blur-xl border-border/50 shadow-lg shadow-primary/5">
               <Form {...form}>
                 <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -216,9 +216,9 @@ export function ContactSection() {
             transition={{ duration: 0.6 }}
             className="md:col-span-2 space-y-6"
           >
-            <Card className="p-6">
+            <Card className="p-6 bg-card/40 backdrop-blur-xl border-border/50 shadow-lg shadow-primary/5 hover:border-primary/30 transition-all duration-300">
               <div className="flex items-start gap-3 mb-4">
-                <div className="p-2 rounded-lg bg-primary/10">
+                <div className="p-2 rounded-lg bg-primary/10 ring-1 ring-primary/20">
                   <Mail className="w-5 h-5 text-primary" />
                 </div>
                 <div>
@@ -233,9 +233,9 @@ export function ContactSection() {
               </div>
             </Card>
 
-            <Card className="p-6">
+            <Card className="p-6 bg-card/40 backdrop-blur-xl border-border/50 shadow-lg shadow-primary/5 hover:border-primary/30 transition-all duration-300">
               <div className="flex items-start gap-3 mb-4">
-                <div className="p-2 rounded-lg bg-primary/10">
+                <div className="p-2 rounded-lg bg-primary/10 ring-1 ring-primary/20">
                   <MapPin className="w-5 h-5 text-primary" />
                 </div>
                 <div>
@@ -247,9 +247,9 @@ export function ContactSection() {
               </div>
             </Card>
 
-            <Card className="p-6">
+            <Card className="p-6 bg-card/40 backdrop-blur-xl border-border/50 shadow-lg shadow-primary/5 hover:border-primary/30 transition-all duration-300">
               <div className="flex items-start gap-3">
-                <div className="p-2 rounded-lg bg-primary/10">
+                <div className="p-2 rounded-lg bg-primary/10 ring-1 ring-primary/20">
                   <Clock className="w-5 h-5 text-primary" />
                 </div>
                 <div>
@@ -262,16 +262,16 @@ export function ContactSection() {
             </Card>
 
             <div className="flex justify-center gap-6 pt-4">
-              <a href="https://github.com/EmersonSinezio" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-primary transition-colors">
+              <a href="https://github.com/EmersonSinezio" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-primary hover:shadow-[0_0_20px_hsl(var(--primary)/0.4)] transition-all duration-300 p-2 rounded-full">
                 <FaGithub className="w-8 h-8" />
               </a>
-              <a href="https://www.linkedin.com/in/emerson-sineziio" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-primary transition-colors">
+              <a href="https://www.linkedin.com/in/emerson-sineziio" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-primary hover:shadow-[0_0_20px_hsl(var(--primary)/0.4)] transition-all duration-300 p-2 rounded-full">
                 <FaLinkedinIn className="w-8 h-8" />
               </a>
-              <a href="mailto:emerson.sineziio@gmail.com" className="text-muted-foreground hover:text-primary transition-colors">
+              <a href="mailto:emerson.sineziio@gmail.com" className="text-muted-foreground hover:text-primary hover:shadow-[0_0_20px_hsl(var(--primary)/0.4)] transition-all duration-300 p-2 rounded-full">
                 <IoIosMail className="w-8 h-8" />
               </a>
-              <a href="https://wa.me/5585992846060" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-primary transition-colors">
+              <a href="https://wa.me/5585992846060" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-primary hover:shadow-[0_0_20px_hsl(var(--primary)/0.4)] transition-all duration-300 p-2 rounded-full">
                 <FaWhatsapp className="w-8 h-8" />
               </a>
             </div>

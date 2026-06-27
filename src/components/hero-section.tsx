@@ -1,9 +1,24 @@
-import { motion } from "framer-motion";
+import { motion, useMotionValue, useSpring } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { FaEnvelope, FaDownload } from "react-icons/fa";
 import { Typewriter } from "@/components/typewriter";
+import { lazy, Suspense } from "react";
+
+const LazyParticles = lazy(() => import("@/components/particles-bg").then(mod => ({ default: mod.ParticlesBg })));
 
 export function HeroSection() {
+  const mouseX = useMotionValue(0);
+  const mouseY = useMotionValue(0);
+  
+  const springX = useSpring(mouseX, { stiffness: 100, damping: 30 });
+  const springY = useSpring(mouseY, { stiffness: 100, damping: 30 });
+
+  const handleMouseMove = (e: React.MouseEvent) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    mouseX.set(e.clientX - rect.left);
+    mouseY.set(e.clientY - rect.top);
+  };
+
   const scrollToContact = () => {
     const element = document.querySelector("#contact");
     if (element) {
@@ -12,9 +27,28 @@ export function HeroSection() {
   };
 
   return (
-    <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
-      <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-background to-accent/20 animate-gradient" />
+    <section 
+      className="relative min-h-screen flex items-center justify-center overflow-hidden"
+      onMouseMove={handleMouseMove}
+    >
+      <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-background to-accent/20 bg-[length:200%_200%] animate-gradient" />
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_120%,rgba(220,38,38,0.1),transparent_50%)]" />
+      
+      {/* Spotlight que segue o cursor */}
+      <motion.div
+        className="absolute inset-0 pointer-events-none"
+        style={{
+          background: `radial-gradient(600px circle at var(--x) var(--y), hsl(var(--primary) / 0.15), transparent 40%)`,
+          // @ts-ignore
+          "--x": springX,
+          "--y": springY,
+        }}
+      />
+      
+      {/* Partículas lazy-loaded */}
+      <Suspense fallback={null}>
+        <LazyParticles />
+      </Suspense>
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 md:px-8 py-20 text-center">
         <motion.div
@@ -22,7 +56,7 @@ export function HeroSection() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
         >
-          <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold text-foreground mb-6">
+          <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold mb-6 bg-clip-text text-transparent bg-[linear-gradient(110deg,hsl(var(--foreground))_40%,hsl(var(--primary))_50%,hsl(var(--foreground))_60%)] bg-[length:200%_100%] animate-shimmer">
             Emerson Mesquita
           </h1>
 
@@ -61,10 +95,10 @@ export function HeroSection() {
             {/* Botão GitHub */}
             <Button
               variant="outline"
-              size="icon" // Remova ou mantenha, mas sobrescreva com as classes abaixo
+              size="icon"
               asChild
               data-testid="link-github"
-              className="w-16 h-16 rounded-full border-2 p-0 [&_svg]:w-8 [&_svg]:h-8"
+              className="w-16 h-16 rounded-full border-2 p-0 [&_svg]:w-8 [&_svg]:h-8 hover:shadow-[0_0_20px_hsl(var(--primary)/0.4)] transition-shadow duration-300"
             >
               <a
                 href="https://github.com/EmersonSinezio"
@@ -88,7 +122,7 @@ export function HeroSection() {
               variant="outline"
               asChild
               data-testid="link-linkedin"
-              className="w-16 h-16 rounded-full border-2 p-0 [&_svg]:w-8 [&_svg]:h-8"
+              className="w-16 h-16 rounded-full border-2 p-0 [&_svg]:w-8 [&_svg]:h-8 hover:shadow-[0_0_20px_hsl(var(--primary)/0.4)] transition-shadow duration-300"
             >
               <a
                 href="https://www.linkedin.com/in/emerson-sineziio"
@@ -111,20 +145,7 @@ export function HeroSection() {
         </motion.div>
       </div>
 
-      <style>{`
-        @keyframes gradient {
-          0%, 100% {
-            background-position: 0% 50%;
-          }
-          50% {
-            background-position: 100% 50%;
-          }
-        }
-        .animate-gradient {
-          background-size: 200% 200%;
-          animation: gradient 15s ease infinite;
-        }
-      `}</style>
+
     </section>
   );
 }
