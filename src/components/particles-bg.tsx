@@ -1,51 +1,63 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Particles from "@tsparticles/react";
 import { loadSlim } from "@tsparticles/slim";
 import type { ISourceOptions } from "@tsparticles/engine";
+import { useTheme } from "@/components/theme-provider";
 
 export function ParticlesBg() {
   const [init, setInit] = useState(false);
+  const { theme } = useTheme();
 
   useEffect(() => {
+    let active = true;
     import("@tsparticles/engine").then(({ tsParticles }) => {
       loadSlim(tsParticles).then(() => {
-        setInit(true);
+        if (active) setInit(true);
       });
     });
+    return () => {
+      active = false;
+    };
   }, []);
 
-  const options: ISourceOptions = {
-    fullScreen: { enable: false },
-    fpsLimit: 60,
-    particles: {
-      color: {
-        value: ["#ffffff", "hsl(355, 75%, 45%)"],
-      },
-      move: {
-        direction: "none",
-        enable: true,
-        outModes: {
-          default: "bounce",
+  const options: ISourceOptions = useMemo(
+    () => ({
+      fullScreen: { enable: false },
+      fpsLimit: 60,
+      particles: {
+        color: {
+          value:
+            theme === "dark"
+              ? ["#ffffff", "#c91d2b"]
+              : ["#737373", "#bb1b28"],
         },
-        random: true,
-        speed: 0.5,
-        straight: false,
-      },
-      number: {
-        density: {
+        move: {
+          direction: "none",
           enable: true,
+          outModes: {
+            default: "bounce",
+          },
+          random: true,
+          speed: 0.45,
+          straight: false,
         },
-        value: 40,
+        number: {
+          density: {
+            enable: true,
+          },
+          value: 40,
+        },
+        opacity: {
+          value: theme === "dark" ? { min: 0.12, max: 0.35 } : { min: 0.15, max: 0.32 },
+        },
+        size: {
+          value: { min: 1, max: 2 },
+        },
       },
-      opacity: {
-        value: { min: 0.1, max: 0.3 },
-      },
-      size: {
-        value: { min: 1, max: 2 },
-      },
-    },
-    detectRetina: true,
-  };
+      detectRetina: true,
+    }),
+    [theme]
+  );
 
   if (!init) return null;
 

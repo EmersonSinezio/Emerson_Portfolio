@@ -1,8 +1,22 @@
 import { Button } from "@/components/ui/button";
 import { Github, Linkedin, Mail, Download } from "lucide-react";
+import { useLocation } from "wouter";
 
 export function Footer() {
   const currentYear = new Date().getFullYear();
+  const [location, navigate] = useLocation();
+
+  const handleSectionLink = (e: React.MouseEvent<HTMLAnchorElement>, hash: string) => {
+    e.preventDefault();
+    if (location !== "/") {
+      navigate("/");
+      setTimeout(() => {
+        document.querySelector(hash)?.scrollIntoView({ behavior: "smooth" });
+      }, 80);
+      return;
+    }
+    document.querySelector(hash)?.scrollIntoView({ behavior: "smooth" });
+  };
 
   return (
     <footer className="bg-gradient-to-b from-transparent to-muted/20 border-t border-border py-12">
@@ -24,29 +38,33 @@ export function Footer() {
             </h3>
             <nav className="flex flex-col gap-2">
               <a
-                href="#about"
-                className="text-sm text-muted-foreground hover:text-primary transition-colors"
+                href="/#about"
+                onClick={(e) => handleSectionLink(e, "#about")}
+                className="text-sm text-muted-foreground hover:text-primary transition-colors w-fit"
                 data-testid="link-footer-about"
               >
                 Sobre
               </a>
               <a
-                href="#projects"
-                className="text-sm text-muted-foreground hover:text-primary transition-colors"
+                href="/#projects"
+                onClick={(e) => handleSectionLink(e, "#projects")}
+                className="text-sm text-muted-foreground hover:text-primary transition-colors w-fit"
                 data-testid="link-footer-projects"
               >
                 Projetos
               </a>
               <a
-                href="#timeline"
-                className="text-sm text-muted-foreground hover:text-primary transition-colors"
+                href="/#timeline"
+                onClick={(e) => handleSectionLink(e, "#timeline")}
+                className="text-sm text-muted-foreground hover:text-primary transition-colors w-fit"
                 data-testid="link-footer-experience"
               >
                 Experiência
               </a>
               <a
-                href="#contact"
-                className="text-sm text-muted-foreground hover:text-primary transition-colors"
+                href="/#contact"
+                onClick={(e) => handleSectionLink(e, "#contact")}
+                className="text-sm text-muted-foreground hover:text-primary transition-colors w-fit"
                 data-testid="link-footer-contact"
               >
                 Contato
@@ -64,7 +82,7 @@ export function Footer() {
                 variant="outline"
                 asChild
                 data-testid="link-footer-github"
-                className="hover:shadow-[0_0_20px_hsl(var(--primary)/0.4)] transition-shadow duration-300"
+                className="hover:border-primary/50 hover:text-primary hover:shadow-[0_0_20px_hsl(var(--primary)/0.35)] transition-all duration-300"
               >
                 <a
                   href="https://github.com/EmersonSinezio"
@@ -80,7 +98,7 @@ export function Footer() {
                 variant="outline"
                 asChild
                 data-testid="link-footer-linkedin"
-                className="hover:shadow-[0_0_20px_hsl(var(--primary)/0.4)] transition-shadow duration-300"
+                className="hover:border-primary/50 hover:text-primary hover:shadow-[0_0_20px_hsl(var(--primary)/0.35)] transition-all duration-300"
               >
                 <a
                   href="https://www.linkedin.com/in/emerson-sineziio"
@@ -96,7 +114,7 @@ export function Footer() {
                 variant="outline"
                 asChild
                 data-testid="link-footer-email"
-                className="hover:shadow-[0_0_20px_hsl(var(--primary)/0.4)] transition-shadow duration-300"
+                className="hover:border-primary/50 hover:text-primary hover:shadow-[0_0_20px_hsl(var(--primary)/0.35)] transition-all duration-300"
               >
                 <a
                   href="mailto:emerson.sineziio@gmail.com"
@@ -111,11 +129,11 @@ export function Footer() {
               size="sm"
               asChild
               data-testid="button-footer-cv"
-              className="w-full"
+              className="w-full sm:w-auto"
             >
               <a href="/curriculo_emerson_ats.pdf" download>
                 <Download className="w-4 h-4 mr-2" />
-                Download Curriculo
+                Download Currículo
               </a>
             </Button>
           </div>

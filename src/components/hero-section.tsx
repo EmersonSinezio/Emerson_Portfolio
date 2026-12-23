@@ -1,17 +1,21 @@
-import { motion, useMotionValue, useSpring } from "framer-motion";
+import { motion, useMotionTemplate, useMotionValue, useSpring } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { FaEnvelope, FaDownload } from "react-icons/fa";
+import { ChevronDown } from "lucide-react";
 import { Typewriter } from "@/components/typewriter";
 import { lazy, Suspense } from "react";
 
-const LazyParticles = lazy(() => import("@/components/particles-bg").then(mod => ({ default: mod.ParticlesBg })));
+const LazyParticles = lazy(() =>
+  import("@/components/particles-bg").then((mod) => ({ default: mod.ParticlesBg }))
+);
 
 export function HeroSection() {
-  const mouseX = useMotionValue(0);
-  const mouseY = useMotionValue(0);
-  
+  const mouseX = useMotionValue(-300);
+  const mouseY = useMotionValue(-300);
+
   const springX = useSpring(mouseX, { stiffness: 100, damping: 30 });
   const springY = useSpring(mouseY, { stiffness: 100, damping: 30 });
+  const spotlightBackground = useMotionTemplate`radial-gradient(600px circle at ${springX}px ${springY}px, hsl(var(--primary) / 0.14), transparent 45%)`;
 
   const handleMouseMove = (e: React.MouseEvent) => {
     const rect = e.currentTarget.getBoundingClientRect();
@@ -19,32 +23,27 @@ export function HeroSection() {
     mouseY.set(e.clientY - rect.top);
   };
 
-  const scrollToContact = () => {
-    const element = document.querySelector("#contact");
+  const scrollTo = (selector: string) => {
+    const element = document.querySelector(selector);
     if (element) {
       element.scrollIntoView({ behavior: "smooth" });
     }
   };
 
   return (
-    <section 
-      className="relative min-h-screen flex items-center justify-center overflow-hidden"
+    <section
+      className="relative min-h-screen flex items-center justify-center overflow-hidden pt-16"
       onMouseMove={handleMouseMove}
     >
       <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-background to-accent/20 bg-[length:200%_200%] animate-gradient" />
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_120%,rgba(220,38,38,0.1),transparent_50%)]" />
-      
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_120%,hsl(var(--primary)/0.14),transparent_55%)]" />
+
       {/* Spotlight que segue o cursor */}
       <motion.div
         className="absolute inset-0 pointer-events-none"
-        style={{
-          background: `radial-gradient(600px circle at var(--x) var(--y), hsl(var(--primary) / 0.15), transparent 40%)`,
-          // @ts-ignore
-          "--x": springX,
-          "--y": springY,
-        }}
+        style={{ background: spotlightBackground }}
       />
-      
+
       {/* Partículas lazy-loaded */}
       <Suspense fallback={null}>
         <LazyParticles />
@@ -54,15 +53,15 @@ export function HeroSection() {
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
+          transition={{ duration: 0.7, ease: [0.21, 0.47, 0.32, 0.98] }}
         >
-          <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold mb-6 bg-clip-text text-transparent bg-[linear-gradient(110deg,hsl(var(--foreground))_40%,hsl(var(--primary))_50%,hsl(var(--foreground))_60%)] bg-[length:200%_100%] animate-shimmer">
+          <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight mb-6 bg-clip-text text-transparent bg-[linear-gradient(110deg,hsl(var(--foreground))_40%,hsl(var(--primary))_50%,hsl(var(--foreground))_60%)] bg-[length:200%_100%] animate-shimmer">
             Emerson Mesquita
           </h1>
 
           <Typewriter />
 
-          <p className="text-base md:text-lg text-muted-foreground max-w-2xl mx-auto mb-12 px-4">
+          <p className="text-base md:text-lg text-muted-foreground max-w-2xl mx-auto mb-12 px-2 leading-relaxed">
             Construindo microsserviços escaláveis e aplicações web modernas com expertise em
             arquitetura backend, infraestrutura em nuvem e desenvolvimento frontend responsivo.
           </p>
@@ -70,9 +69,9 @@ export function HeroSection() {
           <div className="flex flex-wrap items-center justify-center gap-4 mb-12">
             <Button
               size="lg"
-              onClick={scrollToContact}
+              onClick={() => scrollTo("#contact")}
               data-testid="button-contact"
-              className="min-h-12 px-8 w-full sm:w-auto"
+              className="min-h-12 px-8 w-full sm:w-auto shadow-lg shadow-primary/20 hover:shadow-primary/30 transition-shadow"
             >
               <FaEnvelope className="w-4 h-4 mr-2" />
               Contato
@@ -82,11 +81,11 @@ export function HeroSection() {
               variant="outline"
               asChild
               data-testid="button-download-cv"
-              className="min-h-12 px-8 w-full sm:w-auto"
+              className="min-h-12 px-8 w-full sm:w-auto bg-background/50 backdrop-blur-sm"
             >
-              <a href="/curriculo_emerson_ats.pdf" download>
+              <a href="/curriculo_emerson_ats.pdf" download aria-label="Baixar currículo em PDF">
                 <FaDownload className="w-4 h-4 mr-2" />
-                Download Curriculo
+                Download Currículo
               </a>
             </Button>
           </div>
@@ -98,7 +97,7 @@ export function HeroSection() {
               size="icon"
               asChild
               data-testid="link-github"
-              className="w-16 h-16 rounded-full border-2 p-0 [&_svg]:w-8 [&_svg]:h-8 hover:shadow-[0_0_20px_hsl(var(--primary)/0.4)] transition-shadow duration-300"
+              className="w-16 h-16 rounded-full border-2 p-0 bg-background/50 backdrop-blur-sm [&_svg]:w-7 [&_svg]:h-7 hover:border-primary/60 hover:text-primary hover:-translate-y-0.5 hover:shadow-[0_0_24px_hsl(var(--primary)/0.35)] transition-all duration-300"
             >
               <a
                 href="https://github.com/EmersonSinezio"
@@ -118,11 +117,13 @@ export function HeroSection() {
               </a>
             </Button>
 
+            {/* Botão LinkedIn */}
             <Button
               variant="outline"
+              size="icon"
               asChild
               data-testid="link-linkedin"
-              className="w-16 h-16 rounded-full border-2 p-0 [&_svg]:w-8 [&_svg]:h-8 hover:shadow-[0_0_20px_hsl(var(--primary)/0.4)] transition-shadow duration-300"
+              className="w-16 h-16 rounded-full border-2 p-0 bg-background/50 backdrop-blur-sm [&_svg]:w-7 [&_svg]:h-7 hover:border-primary/60 hover:text-primary hover:-translate-y-0.5 hover:shadow-[0_0_24px_hsl(var(--primary)/0.35)] transition-all duration-300"
             >
               <a
                 href="https://www.linkedin.com/in/emerson-sineziio"
@@ -145,7 +146,22 @@ export function HeroSection() {
         </motion.div>
       </div>
 
-
+      {/* Indicador discreto de scroll */}
+      <motion.button
+        onClick={() => scrollTo("#about")}
+        aria-label="Rolar para a seção Sobre"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: 1, duration: 0.6 }}
+        className="hidden sm:flex absolute bottom-8 left-1/2 -translate-x-1/2 z-10 flex-col items-center gap-1 text-muted-foreground/60 hover:text-primary transition-colors"
+      >
+        <motion.span
+          animate={{ y: [0, 6, 0] }}
+          transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
+        >
+          <ChevronDown className="w-6 h-6" />
+        </motion.span>
+      </motion.button>
     </section>
   );
 }

@@ -136,16 +136,29 @@ export const timeline: TimelineEntry[] = [
   {
     id: 1,
     type: "experience",
+    title: "Auxiliar de Tecnologia e Negócios (Auxiliar de TN)",
+    organization: "Gagliardi Distribuidora de Lubrificantes LTDA",
+    location: "Fortaleza - CE (Efetivado após estágio)",
+    startDate: "2026-09-01",
+    endDate: "2026-12-31",
+    description:
+      "Responsável pela criação de páginas web em HTML5, CSS3 e JavaScript para simulações internas de conscientização contra phishing e pela condução de treinamentos e orientações práticas pós-campanha aos colaboradores. Atuação em suporte a sistemas (ERP), abertura, triagem e acompanhamento de chamados técnicos, suporte à infraestrutura de redes, monitoramento e controle de acesso a servidores e disponibilidade de serviços críticos. Criação de scripts para automação de rotinas simples de TI, controle de contas de telefonia, sistemas e internet, manutenção preventiva, apoio em ordens de serviço e organização documental de contratos.",
+    technologies: ["HTML5", "CSS3", "JavaScript", "ERP", "Infraestrutura", "Automação", "Suporte TI"],
+  },
+  {
+    id: 2,
+    type: "experience",
     title: "Estagiário de Tecnologia e Negócios",
     organization: "Gagliardi Distribuidora de Lubrificantes LTDA",
     location: "Fortaleza - CE",
     startDate: "2025-09-01",
+    endDate: "2026-09-01",
     description:
       "Suporte a sistemas internos (ERP), monitoramento de acessos e infraestrutura de redes. Desenvolvimento de scripts para automação de rotinas simples de TI. Resolução de chamados técnicos e garantia de disponibilidade dos serviços críticos.",
     technologies: ["ERP", "Infraestrutura", "Automação", "Suporte TI"],
   },
   {
-    id: 2,
+    id: 3,
     type: "experience",
     title: "Jovem Aprendiz - Setor de Tecnologia",
     organization: "Gagliardi Distribuidora de Lubrificantes LTDA",
@@ -157,7 +170,7 @@ export const timeline: TimelineEntry[] = [
     technologies: ["Suporte", "Manutenção", "Gestão de Contas"],
   },
   {
-    id: 3,
+    id: 4,
     type: "education",
     title: "Análise e Desenvolvimento de Sistemas",
     organization: "Centro Universitário Estácio de Sá",
@@ -169,7 +182,7 @@ export const timeline: TimelineEntry[] = [
     technologies: ["Java", "SQL", "Engenharia de Software", "POO"],
   },
   {
-    id: 4,
+    id: 5,
     type: "education",
     title: "Formação Full Stack",
     organization: "C-Jovem (Governo do Ceará/Capacita Brasil)",

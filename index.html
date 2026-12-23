@@ -1,10 +1,41 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/png" href="/portfolio.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Portfólio</title>
+    <meta name="theme-color" content="#c91d2b" />
+    <title>Emerson Mesquita | Desenvolvedor Full Stack Java & React</title>
+    <meta
+      name="description"
+      content="Portfólio de Emerson Mesquita, Desenvolvedor Full Stack com foco em Java, Spring Boot, React, TypeScript e soluções web modernas."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:title" content="Emerson Mesquita | Desenvolvedor Full Stack" />
+    <meta
+      property="og:description"
+      content="Projetos, experiências e trajetória em desenvolvimento Full Stack com Java, Spring Boot, React e TypeScript."
+    />
+    <meta property="og:image" content="/assets/me.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Emerson Mesquita | Desenvolvedor Full Stack" />
+    <meta
+      name="twitter:description"
+      content="Projetos, experiências e trajetória em desenvolvimento Full Stack com Java, Spring Boot, React e TypeScript."
+    />
+    <script>
+      (function () {
+        try {
+          var theme = localStorage.getItem("theme");
+          if (theme === "dark" || theme === "light") {
+            document.documentElement.classList.add(theme);
+          } else {
+            document.documentElement.classList.add("light");
+          }
+        } catch (e) {}
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

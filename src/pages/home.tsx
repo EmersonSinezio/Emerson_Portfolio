@@ -9,20 +9,27 @@ import { useEffect } from "react";
 
 export default function Home() {
   useEffect(() => {
-    document.title = "Emerson Mesquita - Desenvolvedor Fullstack Java | Portfólio";
+    document.title = "Emerson Mesquita | Desenvolvedor Full Stack Java & React";
 
     const metaDescription = document.querySelector('meta[name="description"]');
+    const content =
+      "Portfólio de Emerson Mesquita, Desenvolvedor Full Stack especializado em Java, Spring Boot, React, TypeScript e tecnologias web modernas.";
     if (metaDescription) {
-      metaDescription.setAttribute(
-        "content",
-        "Portfólio de Emerson Mesquita, um Desenvolvedor Fullstack Java especializado em Spring Boot, microsserviços, React e tecnologias web modernas. Veja meus projetos e experiência."
-      );
+      metaDescription.setAttribute("content", content);
     } else {
       const meta = document.createElement("meta");
       meta.name = "description";
-      meta.content =
-        "Portfólio de Emerson Mesquita, um Desenvolvedor Fullstack Java especializado em Spring Boot, microsserviços, React e tecnologias web modernas. Veja meus projetos e experiência.";
+      meta.content = content;
       document.head.appendChild(meta);
+    }
+
+    if (window.location.hash) {
+      const target = document.querySelector(window.location.hash);
+      if (target) {
+        requestAnimationFrame(() => {
+          target.scrollIntoView({ behavior: "smooth" });
+        });
+      }
     }
   }, []);
 

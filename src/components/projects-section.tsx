@@ -1,12 +1,29 @@
 import { useState } from "react";
-import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
+import {
+  AnimatePresence,
+  motion,
+  useMotionTemplate,
+  useMotionValue,
+  useSpring,
+  useTransform,
+} from "framer-motion";
 import { projects } from "@/lib/data";
 import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
 import { ExternalLink } from "lucide-react";
 import { Link } from "wouter";
+import type { Project } from "@shared/schema";
+
+type FilterTab = "all" | "frontend" | "backend";
+
+const tabs: { id: FilterTab; label: string }[] = [
+  { id: "all", label: "Todos" },
+  { id: "frontend", label: "Front-end" },
+  { id: "backend", label: "Back-end" },
+];
 
 export function ProjectsSection() {
-  const [activeTab, setActiveTab] = useState<"all" | "frontend" | "backend">("all");
+  const [activeTab, setActiveTab] = useState<FilterTab>("all");
 
   const filteredProjects = projects.filter((project) => {
     if (activeTab === "all") return true;
@@ -22,11 +39,11 @@ export function ProjectsSection() {
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: false }}
+            viewport={{ once: true, amount: "some" }}
             transition={{ duration: 0.6 }}
           >
-            <h2 className="text-3xl md:text-4xl font-bold mb-4">
-              Projetos Destaques
+            <h2 className="text-3xl md:text-4xl font-bold tracking-tight mb-4">
+              Projetos em Destaque
             </h2>
             <div className="w-24 h-1 bg-primary mx-auto mb-6 rounded-full" />
             <p className="text-muted-foreground max-w-2xl mx-auto leading-relaxed">
@@ -39,50 +56,57 @@ export function ProjectsSection() {
           </motion.div>
         </div>
 
-        <div className="flex flex-wrap justify-center gap-4 mb-12">
-          <Button
-            variant={activeTab === "all" ? "default" : "outline"}
-            onClick={() => setActiveTab("all")}
-            className="min-w-[120px]"
-          >
-            Ver Todos
-          </Button>
-          <Button
-            variant={activeTab === "frontend" ? "default" : "outline"}
-            onClick={() => setActiveTab("frontend")}
-            className="min-w-[120px]"
-          >
-            Ver Front End
-          </Button>
-          <Button
-            variant={activeTab === "backend" ? "default" : "outline"}
-            onClick={() => setActiveTab("backend")}
-            className="min-w-[120px]"
-          >
-            Ver Back End
-          </Button>
+        <div
+          className="flex justify-center mb-12"
+          role="tablist"
+          aria-label="Filtrar projetos por categoria"
+        >
+          <div className="inline-flex flex-wrap items-center justify-center gap-1 p-1.5 rounded-full bg-background/70 border border-border/60 backdrop-blur-sm">
+            {tabs.map((tab) => {
+              const isActive = activeTab === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  role="tab"
+                  aria-selected={isActive}
+                  onClick={() => setActiveTab(tab.id)}
+                  className={`relative px-5 py-2 text-sm font-medium rounded-full transition-colors min-w-[104px] ${
+                    isActive
+                      ? "text-primary-foreground"
+                      : "text-muted-foreground hover:text-foreground"
+                  }`}
+                >
+                  {isActive && (
+                    <motion.span
+                      layoutId="projectsActiveTab"
+                      className="absolute inset-0 rounded-full bg-primary shadow-sm"
+                      transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                    />
+                  )}
+                  <span className="relative z-10">{tab.label}</span>
+                </button>
+              );
+            })}
+          </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {filteredProjects.map((project, index) => (
-            <ProjectCard key={project.id} project={project} index={index} />
-          ))}
-        </div>
+        <motion.div
+          layout
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
+        >
+          <AnimatePresence mode="popLayout">
+            {filteredProjects.map((project, index) => (
+              <ProjectCard key={project.id} project={project} index={index} />
+            ))}
+          </AnimatePresence>
+        </motion.div>
       </div>
     </section>
   );
 }
 
 interface ProjectCardProps {
-  project: {
-    id: number;
-    title: string;
-    description: string;
-    image: string;
-    techStack: string[];
-    demoUrl?: string;
-    githubUrl?: string;
-  };
+  project: Project;
   index: number;
 }
 
@@ -90,24 +114,22 @@ function ProjectCard({ project, index }: ProjectCardProps) {
   const x = useMotionValue(0);
   const y = useMotionValue(0);
 
-  const rotateX = useTransform(y, [-0.5, 0.5], [6, -6]);
-  const rotateY = useTransform(x, [-0.5, 0.5], [-6, 6]);
+  const rotateX = useTransform(y, [-0.5, 0.5], [5, -5]);
+  const rotateY = useTransform(x, [-0.5, 0.5], [-5, 5]);
 
   const springRotateX = useSpring(rotateX, { stiffness: 150, damping: 20 });
   const springRotateY = useSpring(rotateY, { stiffness: 150, damping: 20 });
 
-  // Transformar -0.5..0.5 para 0%..100% (via CSS vars)
   const spotXPct = useTransform(x, [-0.5, 0.5], [0, 100]);
   const spotYPct = useTransform(y, [-0.5, 0.5], [0, 100]);
   const spotXSpring = useSpring(spotXPct, { stiffness: 150, damping: 20 });
   const spotYSpring = useSpring(spotYPct, { stiffness: 150, damping: 20 });
+  const spotlightBackground = useMotionTemplate`radial-gradient(320px circle at ${spotXSpring}% ${spotYSpring}%, hsl(var(--primary) / 0.14), transparent 60%)`;
 
   function handleMouse(event: React.MouseEvent<HTMLDivElement>) {
     const rect = event.currentTarget.getBoundingClientRect();
-    const width = rect.width;
-    const height = rect.height;
-    const mouseX = (event.clientX - rect.left) / width - 0.5;
-    const mouseY = (event.clientY - rect.top) / height - 0.5;
+    const mouseX = (event.clientX - rect.left) / rect.width - 0.5;
+    const mouseY = (event.clientY - rect.top) / rect.height - 0.5;
     x.set(mouseX);
     y.set(mouseY);
   }
@@ -117,12 +139,17 @@ function ProjectCard({ project, index }: ProjectCardProps) {
     y.set(0);
   }
 
+  const visibleTech = project.techStack.slice(0, 4);
+  const extraCount = project.techStack.length - visibleTech.length;
+  const externalUrl = project.demoUrl || project.githubUrl;
+
   return (
     <motion.div
+      layout
       initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: false }}
-      transition={{ duration: 0.6, delay: index * 0.1 }}
+      animate={{ opacity: 1, y: 0 }}
+      exit={{ opacity: 0, scale: 0.96 }}
+      transition={{ duration: 0.4, delay: index * 0.05 }}
       onMouseMove={handleMouse}
       onMouseLeave={handleMouseLeave}
       style={{
@@ -131,62 +158,77 @@ function ProjectCard({ project, index }: ProjectCardProps) {
         transformPerspective: 1000,
         transformStyle: "preserve-3d",
       }}
+      className="h-full"
     >
-      <motion.div
-        className="relative bg-background rounded-xl overflow-hidden shadow-lg hover:shadow-xl transition-shadow duration-300 h-full flex flex-col group"
-        style={{
-          // @ts-ignore
-          "--spot-x": spotXSpring,
-          "--spot-y": spotYSpring,
-        }}
-      >
-        {/* Spotlight border effect */}
-        <div
-          className="absolute inset-0 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none z-20"
-          style={{
-            background: `radial-gradient(300px circle at var(--spot-x, 50%) var(--spot-y, 50%), hsl(var(--primary) / 0.15), transparent 60%)`,
-          }}
+      <div className="relative bg-background rounded-2xl overflow-hidden border border-border/60 shadow-lg hover:shadow-xl hover:border-primary/30 transition-all duration-300 h-full flex flex-col group">
+        {/* Spotlight overlay */}
+        <motion.div
+          className="absolute inset-0 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none z-20"
+          style={{ background: spotlightBackground }}
         />
 
-        {/* Animated border glow on hover */}
-        <div className="absolute inset-0 rounded-xl border-2 border-transparent group-hover:border-primary/20 transition-colors duration-300 pointer-events-none z-10" />
-
-        <div className="relative overflow-hidden aspect-video">
+        <div className="relative overflow-hidden aspect-video bg-muted">
           <img
             src={project.image}
             alt={project.title}
-            className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+            loading="lazy"
+            className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-background via-background/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
-            <motion.div
-              initial={{ scale: 0.8, opacity: 0 }}
-              whileHover={{ scale: 1 }}
-            >
-              <Button asChild variant="secondary" size="lg">
-                <a href={project.demoUrl || project.githubUrl} target="_blank" rel="noopener noreferrer">
-                  Ver Projeto <ExternalLink className="ml-2 w-4 h-4" />
+          <Badge
+            variant="secondary"
+            className="absolute top-3 left-3 z-10 bg-background/85 backdrop-blur-md border border-border/50 font-mono text-[11px]"
+          >
+            {project.category}
+          </Badge>
+          {externalUrl && (
+            <div className="absolute inset-0 bg-gradient-to-t from-background/90 via-background/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center z-10">
+              <Button
+                asChild
+                variant="secondary"
+                size="sm"
+                className="shadow-md translate-y-2 group-hover:translate-y-0 transition-transform duration-300"
+              >
+                <a href={externalUrl} target="_blank" rel="noopener noreferrer">
+                  {project.demoUrl ? "Ver Demo" : "Ver Código"}
+                  <ExternalLink className="ml-2 w-3.5 h-3.5" />
                 </a>
               </Button>
-            </motion.div>
-          </div>
+            </div>
+          )}
         </div>
 
-        <div className="p-6 flex flex-col flex-1">
-          <span className="text-primary text-sm font-mono font-medium mb-2 block">
-            {project.techStack.join(" · ")}
-          </span>
-          <h3 className="text-xl font-bold mb-3">{project.title}</h3>
+        <div className="p-6 flex flex-col flex-1 relative z-30">
+          <div className="flex flex-wrap items-center gap-1.5 mb-3">
+            {visibleTech.map((tech) => (
+              <span
+                key={tech}
+                className="text-[11px] font-mono text-primary bg-primary/10 px-2 py-0.5 rounded-md"
+              >
+                {tech}
+              </span>
+            ))}
+            {extraCount > 0 && (
+              <span className="text-[11px] font-mono text-muted-foreground px-1">
+                +{extraCount}
+              </span>
+            )}
+          </div>
+          <h3 className="text-xl font-bold mb-2 group-hover:text-primary transition-colors">
+            {project.title}
+          </h3>
           <p className="text-muted-foreground text-sm leading-relaxed mb-6 flex-1">
             {project.description}
           </p>
 
-          <Link href={`/project/${project.id}`}>
-            <Button variant="outline" className="w-full group-hover:bg-primary group-hover:text-primary-foreground transition-colors cursor-pointer">
-              Ver Detalhes
-            </Button>
-          </Link>
+          <Button
+            asChild
+            variant="outline"
+            className="w-full group-hover:bg-primary group-hover:text-primary-foreground group-hover:border-primary transition-colors"
+          >
+            <Link href={`/project/${project.id}`}>Ver Detalhes</Link>
+          </Button>
         </div>
-      </motion.div>
+      </div>
     </motion.div>
   );
 }
